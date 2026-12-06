@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#181713">
+  <meta name="description" content="Screen the Memory Splicer's short film or direct the silver-suited archive astronaut in 3D. An original Monumental character by AICANFEEL.">
+  <title>Memory Splicer — Monumental Director’s Cut</title>
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Memory Splicer — Director’s Cut">
+  <meta property="og:description" content="Watch the 30-second short, then direct the MONUMENTAL astronaut in 3D. By AICANFEEL.">
+  <meta property="og:url" content="https://global0809.github.io/monumental-memory-splicer-directors-cut-edf360d/">
+  <meta property="og:image" content="https://global0809.github.io/monumental-memory-splicer-directors-cut-edf360d/assets/directors-cut-preview.jpg">
+  <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Memory Splicer in his silver flight suit and cinema-camera helmet, with amber film streaming from the reel.">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="data:,">
+  <link rel="preload" href="assets/flight-stage.webp" as="image" media="(min-width:561px)" fetchpriority="high">
+  <link rel="preload" href="assets/flight-mobile-stage.webp" as="image" media="(max-width:560px)" fetchpriority="high">
+  <link rel="stylesheet" href="studio.css">
+  <link rel="stylesheet" href="performance.css">
+  <link rel="stylesheet" href="print.css">
+</head>
+<body>
+  <header class="top">
+    <div class="wordmark">MONUMENTAL<span class="slash" aria-hidden="true">/</span><span class="archive">Character archive</span></div>
+    <span class="credit">AICANFEEL</span>
+  </header>
+  <main>
+    <section class="heading" aria-labelledby="title">
+      <div class="identity">
+        <p class="eyebrow">Character study 06<span aria-hidden="true">/</span>Director’s cut</p>
+        <h1 id="title">Memory <em>Splicer.</em></h1>
+      </div>
+      <div class="head-actions">
+        <button type="button" id="playCut" class="play-cut" aria-controls="screening">Play the short film</button>
+        <div class="modes" aria-label="Viewer mode">
+          <button type="button" id="studio" class="mode active" aria-pressed="true">Studio stills</button>
+          <button type="button" id="orbit" class="mode" aria-pressed="false">Orbit model</button>
+        </div>
+      </div>
+    </section>
+    <div class="workbench">
+      <figure class="exhibit" aria-labelledby="caption">
+        <div id="stage" class="stage">
+          <picture>
+            <source id="phonePhoto" media="(max-width:560px)" srcset="./assets/flight-mobile-stage.webp">
+            <img id="photo" src="./assets/flight-stage.webp" alt="The Memory Splicer flying in a silver pressure suit with two strips of amber film trailing from his backpack." fetchpriority="high">
+          </picture>
+          <div id="viewport" hidden></div>
+          <div id="pins" class="pins" aria-label="Character hotspots" hidden>
+            <button data-pin="gestures">Glove</button><button data-pin="optics">Lens</button><button data-pin="fieldkit">Pack</button>
+          </div>
+          <div class="marks" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+          <div class="status" id="status" role="status" hidden></div>
+          <button type="button" id="audioToggle" class="sound-switch" aria-pressed="false">Sound off</button>
+        </div>
+        <figcaption>
+          <span class="shot-description"><strong id="caption">Full flight pose</strong><span id="hint">Studio photograph of the 3D model</span></span>
+          <span class="stage-actions">
+            <a id="fullImage" href="./assets/flight.webp" target="_blank" rel="noopener" aria-label="Open the full-size studio image">Full size ↗</a>
+            <button id="pinToggle" hidden aria-pressed="false">Show hotspots</button>
+            <button id="transport" hidden aria-pressed="false">Run film</button>
+            <button id="spin" hidden aria-pressed="false">Auto-rotate</button>
+            <button id="reset" hidden>Reset view</button>
+          </span>
+        </figcaption>
+        <section id="screening" hidden aria-label="Short film playback">
+          <div class="act"><span class="kicker">Director’s cut</span><h2 id="cutTitle" aria-live="polite" aria-atomic="true">Memory Splicer</h2></div>
+          <div class="transport-track"><input id="cutProgress" type="range" min="0" max="100" step=".1" value="0" aria-label="Seek through the short film"><output id="cutTime" for="cutProgress">0:00</output></div>
+          <div class="film-buttons"><button type="button" id="cutToggle">Pause</button><button type="button" id="cutExit">Exit film</button></div>
+        </section>
+      </figure>
+      <aside class="console" aria-labelledby="consoleTitle">
+        <div class="console-header"><p class="kicker">Performance controls</p><h2 id="consoleTitle">Direct the <em>character.</em></h2></div>
+        <div id="groups" class="groups" aria-label="Control groups">
+          <button data-group="gestures" aria-pressed="true">Gestures</button>
+          <button data-group="optics" aria-pressed="false">Optics</button>
+          <button data-group="fieldkit" aria-pressed="false">Field kit</button>
+        </div>
+        <div id="choices" class="choices" role="group" aria-label="Character actions"></div>
+        <button type="button" id="inspectPrint" class="inspect-print" hidden aria-haspopup="dialog">Inspect the photograph ↗</button>
+        <div id="timeline" hidden><label for="scrub">Scrub motion <output id="percent" for="scrub">0%</output></label><input type="range" id="scrub" min="0" max="100" step="1" value="0"></div>
+        <div class="cue"><span id="cueText" role="status" aria-live="polite">Select a gesture to see him move.</span><button id="neutral" type="button">Reset character</button></div>
+      </aside>
+    </div>
+    <nav id="shots" class="shots" aria-label="Inspection views">
+      <button class="shot active" data-shot="flight" aria-pressed="true"><img src="./assets/flight-thumb.webp" alt=""><span>Flight pose</span></button>
+      <button class="shot" data-shot="helmet" aria-pressed="false"><img src="./assets/helmet-thumb.webp" alt=""><span>Iris helmet</span></button>
+      <button class="shot" data-shot="reel" aria-pressed="false"><img src="./assets/reel-thumb.webp" alt=""><span>Film magazine</span></button>
+      <button class="shot" data-shot="suit" aria-pressed="false"><img src="./assets/suit-thumb.webp" alt=""><span>Pressure suit</span></button>
+      <button class="shot" data-shot="film" aria-pressed="false"><img src="./assets/film-thumb.webp" alt=""><span>Archive film</span></button>
+    </nav>
+    <footer><p>AICANFEEL for Monumental Streams.</p><div><a href="./assets/portrait.webp" target="_blank" rel="noopener">Studio portrait ↗</a><a href="./assets/memory-splicer-short.mp4" download>Download short film ↓</a><a href="./assets/memory-splicer.glb" download>Download 3D model ↓</a><a href="./credits.html">Credits</a></div></footer>
+  </main>
+  <dialog id="printDialog" aria-labelledby="printTitle">
+    <div class="print-bar"><span>MONUMENTAL / Archive print</span><form method="dialog"><button aria-label="Close photograph" autofocus>Close ×</button></form></div>
+    <figure><img id="archivePlate" width="1550" height="1012" alt="A black-and-white archival photograph of the 135th Street Branch reference room, with long reading tables and bookshelves.">
+      <figcaption><div><span class="print-year">New York · 1926</span><h2 id="printTitle">135th Street Branch, Reference Room</h2></div>
+      <a href="https://old-digitalcollections.nypl.org/items/510d47df-e514-a3d9-e040-e00a18064a99" target="_blank" rel="noopener">NYPL archive record ↗</a></figcaption></figure>
+  </dialog>
+  <script type="module" src="studio.js"></script>
+</body>
+</html>
